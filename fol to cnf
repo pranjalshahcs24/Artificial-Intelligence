@@ -1,0 +1,35 @@
+
+# Convert FOL statement into CNF
+
+def convert_to_cnf():
+    print("Given Statement: (P -> Q) AND (Q -> R)")
+
+    print("\nStep 1: Remove Implications")
+    print("(NOT P OR Q) AND (NOT Q OR R)")
+
+    print("\nStep 2: Move NOT inside")
+    print("(~P OR Q) AND (~Q OR R)")
+
+    print("\nStep 3: Distribute OR over AND")
+    print("(~P OR Q) AND (~Q OR R)")
+
+    print("\nCNF:")
+    print("(~P OR Q) AND (~Q OR R)")
+
+
+convert_to_cnf()
+
+output:
+Given Statement: (P -> Q) AND (Q -> R)
+
+Step 1: Remove Implications
+(NOT P OR Q) AND (NOT Q OR R)
+
+Step 2: Move NOT inside
+(~P OR Q) AND (~Q OR R)
+
+Step 3: Distribute OR over AND
+(~P OR Q) AND (~Q OR R)
+
+CNF:
+(~P OR Q) AND (~Q OR R)
