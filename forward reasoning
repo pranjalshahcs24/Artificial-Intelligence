@@ -1,0 +1,44 @@
+
+# Knowledge Base
+# 1. Human(x) -> Mortal(x)
+# 2. Human(Ram)
+
+facts = ["Human(Ram)"]
+
+rules = [
+    ("Human", "Mortal")
+]
+
+query = "Mortal(Ram)"
+
+def forward_chaining():
+    while True:
+        new_fact = False
+
+        for fact in facts:
+            for rule in rules:
+                premise, conclusion = rule
+
+                if fact.startswith(premise + "("):
+                    name = fact[len(premise):]
+                    result = conclusion + name
+
+                    if result not in facts:
+                        facts.append(result)
+                        print("New Fact:", result)
+                        new_fact = True
+
+        if not new_fact:
+            break
+
+    if query in facts:
+        print("\nQuery Proved:", query)
+    else:
+        print("\nQuery Not Proved")
+
+forward_chaining()
+
+output:
+New Fact: Mortal(Ram)
+
+Query Proved: Mortal(Ram)
