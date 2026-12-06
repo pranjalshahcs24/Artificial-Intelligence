@@ -1,0 +1,27 @@
+
+from itertools import product
+
+# Knowledge Base:
+# P -> Q
+# Q -> R
+# P is True
+
+def implies(a, b):
+    return not a or b
+
+def check_entailment():
+    for P, Q, R in product([True, False], repeat=3):
+
+        KB = implies(P, Q) and implies(Q, R) and P
+        query = R
+
+        if KB and not query:
+            print("Query is NOT entailed by KB")
+            return
+
+    print("Query is entailed by KB")
+
+check_entailment()
+
+outout:
+Query is entailed by KB
