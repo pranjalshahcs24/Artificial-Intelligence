@@ -1,0 +1,48 @@
+
+def dls(graph, node, goal, depth):
+    if node == goal:
+        return True
+
+    if depth <= 0:
+        return False
+
+    for child in graph.get(node, []):
+        if dls(graph, child, goal, depth - 1):
+            return True
+
+    return False
+
+
+def ids(graph, start, goal, max_depth):
+    for depth in range(max_depth + 1):
+        print("Depth:", depth)
+
+        if dls(graph, start, goal, depth):
+            print("Goal found at depth", depth)
+            return
+
+    print("Goal not found")
+
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F', 'G'],
+    'D': [],
+    'E': [],
+    'F': [],
+    'G': []
+}
+
+start = 'A'
+goal = 'G'
+
+ids(graph, start, goal, 5)
+
+
+
+output:
+Depth: 0
+Depth: 1
+Depth: 2
+Goal found at depth 2
